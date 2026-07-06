@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click to Chat LIVE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:transparent;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+    font-family:Arial,sans-serif;
+}
+
+/* LIVE BAR */
+.live-bar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:50px 48px;
+    border-radius:35px;
+    background:linear-gradient(90deg,#05162f,#0b3f91,#1498ff);
+    box-shadow:
+        0 0 18px rgba(0,191,255,.8),
+        inset 0 0 12px rgba(255,255,255,.15);
+    cursor:pointer;
+    animation:pulse 1.6s infinite;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Small twinkling stars */
+.live-bar::before,
+.live-bar::after{
+    content:"✦";
+    position:absolute;
+    color:#fff;
+    font-size:12px;
+    animation:twinkle 1.4s infinite alternate;
+}
+
+.live-bar::before{
+    top:6px;
+    left:55%;
+}
+
+.live-bar::after{
+    right:15px;
+    bottom:6px;
+    animation-delay:.7s;
+}
+
+/* PROFILE AREA */
+.profiles{
+    width:46px;
+    height:46px;
+    position:relative;
+}
+
+.profile{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    border:2px solid #00ff44;
+    object-fit:cover;
+    position:absolute;
+    opacity:0;
+    transform:scale(.4);
+    box-shadow:0 0 15px #00ff44;
+    animation:showProfile 8s infinite;
+}
+
+.p2{animation-delay:2s;}
+.p3{animation-delay:4s;}
+.p4{animation-delay:6s;}
+
+/* LIVE DOT */
+.live-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#00ff44;
+    box-shadow:0 0 12px #00ff44;
+    animation:blink .8s infinite;
+}
+
+/* TEXT */
+.text{
+    color:#fff;
+    font-size:15px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.live{
+    color:#00ff44;
+    text-shadow:0 0 10px #00ff44;
+    animation:blink .8s infinite;
+}
+
+/* ANIMATIONS */
+@keyframes showProfile{
+
+0%,100%{
+opacity:0;
+transform:scale(.4);
+}
+
+15%,35%{
+opacity:1;
+transform:scale(1.18);
+}
+
+50%{
+opacity:0;
+transform:scale(.4);
+}
+
+}
+
+@keyframes blink{
+
+50%{
+opacity:.2;
+}
+
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.03);
+box-shadow:
+0 0 25px #00bfff,
+0 0 40px rgba(0,255,255,.4);
+}
+
+}
+
+@keyframes twinkle{
+
+0%{
+opacity:.3;
+transform:scale(.8);
+}
+
+100%{
+opacity:1;
+transform:scale(1.4);
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="live-bar" onclick="window.location.href='https://international-serv.github.io/chatpage/'">
+
+<div class="profiles">
+<img src="https://i.pravatar.cc/100?img=68" class="profile p1">
+<img src="https://i.pravatar.cc/100?img=60" class="profile p2">
+<img src="https://i.pravatar.cc/100?img=55" class="profile p3">
+<img src="https://i.pravatar.cc/100?img=64" class="profile p4">
+</div>
+
+<span class="live-dot"></span>
+
+<div class="text">
+Click to Chat <span class="live">LIVE</span>
+</div>
+
+</div>
+
+</body>
+</html>
